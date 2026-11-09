@@ -45,6 +45,7 @@ option(ENABLE_RONDB      "Build RonDB catalogue backend"              ON)
 option(ENABLE_MEMDB_BACKEND "Build the in-memory catalogue backend"   ON)
 option(ENABLE_FDB        "Build the FoundationDB catalogue backend"   OFF)
 option(ENABLE_DAOS       "Build the DAOS catalogue backend"           OFF)
+option(ENABLE_NULL       "Build the null catalogue backend" OFF)
 # Compile-time kill-switch for per-op latency / phase / cat-op
 # histograms.  OFF removes every observation site from the binary
 # (defines MDS_OP_METRICS_DISABLE), leaving only the dispatcher
@@ -233,7 +234,7 @@ include_directories(
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 
 # LMDB removed.  Catalogue backends are build options: ENABLE_RONDB,
-# ENABLE_MEMDB_BACKEND, ENABLE_FDB and ENABLE_DAOS (see below); the
+# ENABLE_MEMDB_BACKEND, ENABLE_FDB, ENABLE_DAOS and ENABLE_NULL (see below); the
 # daemon selects one at startup through `catalogue_backend` in mds.conf.
 
 # pthreads
